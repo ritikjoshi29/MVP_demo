@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
+import ThemeToggle from '../ui/ThemeToggle';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,7 +15,7 @@ function Navbar() {
   ];
 
   return (
-    <nav className="bg-white shadow-sm">
+    <nav className="bg-surface shadow-theme-sm transition-colors duration-200">
       <div className="container">
         <div className="flex justify-between h-16">
           <div className="flex">
@@ -33,11 +34,12 @@ function Navbar() {
               <Link
                 key={item.name}
                 to={item.href}
-                className="text-secondary-600 hover:text-primary-600 px-3 py-2 text-sm font-medium"
+                className="text-foreground-muted hover:text-primary px-3 py-2 text-sm font-medium"
               >
                 {item.name}
               </Link>
             ))}
+            <ThemeToggle />
             <button
               className="btn"
             >
@@ -46,10 +48,11 @@ function Navbar() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
             <button
               type="button"
-              className="text-secondary-600 hover:text-primary-600"
+              className="text-foreground-muted hover:text-primary"
               onClick={() => setIsOpen(!isOpen)}
             >
               {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
@@ -65,7 +68,7 @@ function Navbar() {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className="block px-3 py-2 text-base font-medium text-secondary-600 hover:text-primary-600 hover:bg-primary-50"
+                  className="block px-3 py-2 text-base font-medium text-foreground-muted hover:text-primary hover:bg-nav-hover"
                   onClick={() => setIsOpen(false)}
                 >
                   {item.name}

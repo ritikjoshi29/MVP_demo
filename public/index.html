@@ -9,6 +9,15 @@
     <script>navigator.serviceWorker.register("/service-worker.js")</script> 
     <link rel="manifest" href="/manifest.json" />  
     <title>RentVerse</title>
+    <script>
+      (function () {
+        var theme = localStorage.getItem('theme');
+        if (!theme) {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
