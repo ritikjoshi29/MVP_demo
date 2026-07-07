@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 import ThemeToggle from '../ui/ThemeToggle';
+import ConnectWalletButton from '../ui/ConnectWalletButton';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,11 +41,7 @@ function Navbar() {
               </Link>
             ))}
             <ThemeToggle />
-            <button
-              className="btn"
-            >
-              Connect
-            </button>
+            <ConnectWalletButton />
           </div>
 
           {/* Mobile menu button */}
@@ -74,12 +71,10 @@ function Navbar() {
                   {item.name}
                 </Link>
               ))}
-              <button
-                className="block px-3 py-2 text-base font-medium text-white bg-primary-600 hover:bg-primary-700"
+              <ConnectWalletButton
+                className="block w-full px-3 py-2 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-70"
                 onClick={() => setIsOpen(false)}
-              >
-                Connect
-              </button>
+              />
             </div>
           </div>
         )}

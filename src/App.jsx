@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
+import { WalletProvider } from './context/WalletContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
@@ -16,7 +17,8 @@ import NotFound from './pages/NotFound';
 function App() {
   return (
     <ThemeProvider>
-      <Router>
+      <WalletProvider>
+        <Router>
         <div className="min-h-screen flex flex-col bg-background transition-colors duration-200">
           <Navbar />
           <main className="flex-grow">
@@ -35,7 +37,8 @@ function App() {
           </main>
           <Footer />
         </div>
-      </Router>
+        </Router>
+      </WalletProvider>
     </ThemeProvider>
   );
 }
